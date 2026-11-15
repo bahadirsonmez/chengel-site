@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Get Chengel</title>
+  <meta name="robots" content="noindex">
+  <script>
+  // iPhone, iPad and iPod (also inside the Instagram/Facebook in-app browsers, whose
+  // user agents still name the device) go to the App Store. iPadOS in desktop mode
+  // says "Macintosh" but has a touch screen. Android and everything else go home.
+  (function(){
+    var appStore='https://apps.apple.com/app/id6819309538';
+    var home='/?ref=get';
+    var n=window.navigator||{};
+    var ua=n.userAgent||'';
+    var ios=!/Android/i.test(ua)&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&n.maxTouchPoints>1));
+    window.location.replace(ios?appStore:home);
+  })();
+  </script>
+  <meta name="theme-color" content="#ecf2fe">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page lost" id="main">
+    <img src="/assets/chengel-icon.png" alt="" width="96" height="96" style="width:96px">
+    <h1>Get <em>Chengel</em></h1>
+    <noscript><p class="lede" style="margin:0 auto 2rem">Pick where to go:</p></noscript>
+    <p><a class="button" href="https://apps.apple.com/app/id6819309538">Download on the App Store</a></p>
+    <p><a href="/?ref=get">Visit the Chengel website</a></p>
+  </main>
+</body>
+</html>
