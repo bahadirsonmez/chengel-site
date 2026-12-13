@@ -32,15 +32,21 @@ closing card since commit `a0c39d4`; re-render it from `chengel-promo/trailer.ht
 The other sites (bahadirsonmez.com, the app sites' "More apps" footers, the blog) list Chengel as
 "coming soon" too; update those on the same day.
 
-## Android (not built yet)
+## Android (on Google Play since 2026-12-13)
 
-There is no Android app and no date. The site only says it is coming later, in two places in
-`index.html`; there is no Play Store link, badge or logo, and Android is not in the meta
-description or the JSON-LD.
+Chengel for Android is a native app on Google Play:
+`https://play.google.com/store/apps/details?id=com.bahadirovski.chengel` (Android 11 or later).
+The site names it next to the Apple platforms ("iPhone, iPad, Mac & Android") in:
 
-- hero: `<p class="kicker kicker-soft">Android &middot; coming later</p>` inside `.kickers`
-  (style: `.kicker-soft` in `styles.css`)
-- FAQ: `<details id="android">` "Is Chengel coming to Android?"
+- `index.html`: meta description, JSON-LD (`description`, `downloadUrl` with both stores,
+  `operatingSystem`), the hero kicker, the hero buttons, the devices feature card and the FAQ
+  (devices, account/sync, `<details id="android">` "Is Chengel on Android?")
+- `get/index.html`: Android user agents go to Google Play with `referrer=utm_source%3Dget`
+  (Firebase sees it as the install source); iPhone/iPad go to the App Store, everything else home
+- `privacy.html` and `terms.html`: both cover iOS and Android
 
-`_launch-day.py` does not touch these lines. When the Android version ships,
-update or remove both by hand (and add the Play Store link, `downloadUrl` and description then).
+There is no official Google Play badge on the site: the hero has a plain text button
+("Get it on Google Play", `.button.store-text` in `styles.css`, as tall as the App Store badge).
+The menu's "Get Chengel" scrolls to these buttons (`#download`) instead of linking to `/get`, so
+desktop visitors are not bounced through `/get` and counted there.
+`_launch-day.py` predates Android and does not touch any of this.

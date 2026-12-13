@@ -8,18 +8,22 @@
   <script>
   // iPhone, iPad and iPod (also inside the Instagram/Facebook in-app browsers, whose
   // user agents still name the device) go to the App Store. iPadOS in desktop mode
-  // says "Macintosh" but has a touch screen. Android and everything else go home.
+  // says "Macintosh" but has a touch screen. Android phones and tablets (also inside the
+  // in-app browsers) go to Google Play, with utm_source=get passed on as the install referrer.
+  // Everything else goes home.
   // The redirect waits for Cloudflare Web Analytics so /get is counted with its own path:
   // the beacon reports the page view with a normal request after the load event (not with
   // sendBeacon on the way out), and leaving earlier cancels it. So go as soon as that
   // request has finished, at once if the beacon is blocked, and after 700 ms at most.
   (function(){
     var appStore='https://apps.apple.com/app/id6819309538';
+    var googlePlay='https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&referrer=utm_source%3Dget';
     var home='/?ref=get';
     var n=window.navigator||{};
     var ua=n.userAgent||'';
-    var ios=!/Android/i.test(ua)&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&n.maxTouchPoints>1));
-    var target=ios?appStore:home, gone=false, poll;
+    var android=/Android/i.test(ua);
+    var ios=!android&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&n.maxTouchPoints>1));
+    var target=android?googlePlay:ios?appStore:home, gone=false, poll;
     function go(){ if(gone)return; gone=true; clearInterval(poll); window.location.replace(target); }
     function reported(){
       var p=window.performance, r=p&&p.getEntriesByType?p.getEntriesByType('resource'):[];
@@ -46,6 +50,7 @@
     <h1>Get <em>Chengel</em></h1>
     <noscript><p class="lede" style="margin:0 auto 2rem">Pick where to go:</p></noscript>
     <p><a class="button" href="https://apps.apple.com/app/id6819309538">Download on the App Store</a></p>
+    <p><a class="button" href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dget">Get it on Google Play</a></p>
     <p><a href="/?ref=get">Visit the Chengel website</a></p>
   </main>
 <!-- Cloudflare Web Analytics -->
