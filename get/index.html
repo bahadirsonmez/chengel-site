@@ -9,13 +9,29 @@
   // iPhone, iPad and iPod (also inside the Instagram/Facebook in-app browsers, whose
   // user agents still name the device) go to the App Store. iPadOS in desktop mode
   // says "Macintosh" but has a touch screen. Android and everything else go home.
+  // The redirect waits for Cloudflare Web Analytics so /get is counted with its own path:
+  // the beacon reports the page view with a normal request after the load event (not with
+  // sendBeacon on the way out), and leaving earlier cancels it. So go as soon as that
+  // request has finished, at once if the beacon is blocked, and after 700 ms at most.
   (function(){
     var appStore='https://apps.apple.com/app/id6819309538';
     var home='/?ref=get';
     var n=window.navigator||{};
     var ua=n.userAgent||'';
     var ios=!/Android/i.test(ua)&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&n.maxTouchPoints>1));
-    window.location.replace(ios?appStore:home);
+    var target=ios?appStore:home, gone=false, poll;
+    function go(){ if(gone)return; gone=true; clearInterval(poll); window.location.replace(target); }
+    function reported(){
+      var p=window.performance, r=p&&p.getEntriesByType?p.getEntriesByType('resource'):[];
+      for(var i=0;i<r.length;i++){ if(r[i].name.indexOf('cloudflareinsights.com/cdn-cgi/rum')>-1)return true; }
+      return false;
+    }
+    poll=setInterval(function(){ if(reported())go(); },25);
+    setTimeout(go,700);
+    window.addEventListener('error',function(e){
+      var s=e&&e.target&&e.target.src;
+      if(s&&s.indexOf('cloudflareinsights.com/beacon')>-1)go();
+    },true);
   })();
   </script>
   <meta name="theme-color" content="#ecf2fe">
@@ -32,5 +48,9 @@
     <p><a class="button" href="https://apps.apple.com/app/id6819309538">Download on the App Store</a></p>
     <p><a href="/?ref=get">Visit the Chengel website</a></p>
   </main>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"690d9a399c1b4b629d5d754743bf1937"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
