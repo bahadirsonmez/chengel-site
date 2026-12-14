@@ -67,9 +67,12 @@ h1 em{display:inline-block;font-size:1.12em;transform:rotate(-2deg)}
 .actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:2.2rem}
 .store-badge{display:inline-flex;line-height:0;transition:transform var(--t) var(--bounce)}
 .store-badge:hover{transform:scale(1.06)}
-.store-badge img{width:180px;height:60px}
-/* Google Play: a plain text button (no official badge or logo), as tall as the App Store badge beside it. */
-.button.store-text{box-sizing:border-box;min-height:60px;min-width:180px;justify-content:center;padding:0 1.6rem}
+.actions{--badge-h:60px}
+.store-badge img{width:calc(var(--badge-h)*3);height:var(--badge-h)}
+/* Google Play: the official badge PNG (646x250), unmodified. Its artwork is 564x168 with a 41px transparent
+   margin on every side (Google's clear space), so the image is scaled until the artwork is --badge-h tall and
+   the margin is pulled back with a negative margin: the visible badge lines up with the App Store badge. */
+.store-badge.google-play img{max-width:none;width:calc(var(--badge-h)*646/168);height:calc(var(--badge-h)*250/168);margin:calc(var(--badge-h)*-41/168)}
 #download{scroll-margin-top:110px}
 .button{display:inline-flex;align-items:center;gap:.6rem;background:var(--primary);color:var(--on-primary);border:var(--line);border-radius:30px;padding:.9rem 1.8rem;font-weight:700;text-decoration:none;box-shadow:var(--lift);transition:transform var(--t) var(--bounce),background-color var(--t)}
 .button img{width:26px;height:26px;margin:-4px 0;padding:2px;background:var(--raised);border-radius:50%}
@@ -186,6 +189,7 @@ footer p{margin:0}
 .follow a{display:inline-flex;align-items:center;gap:.4rem}
 .follow svg{flex:none}
 .more-apps{grid-column:1/-1}
+footer .trademark{grid-column:1/-1;font-size:.75rem;opacity:.75}
 
 /* ---------- Legal pages and 404 ---------- */
 .page{padding:8.5rem var(--side) 5rem;min-height:70vh}
@@ -217,6 +221,8 @@ footer p{margin:0}
 }
 @media(min-width:861px) and (max-width:1080px){.feature-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:460px){
+  /* Both store badges on one row on phones; 1rem still leaves each badge its clear space. */
+  .actions{--badge-h:50px;gap:1rem}
   .hero-art{min-height:560px}
   .phone{width:66%;right:6%}
   .cengo{width:40%;left:-2%}

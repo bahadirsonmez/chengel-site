@@ -45,8 +45,14 @@ The site names it next to the Apple platforms ("iPhone, iPad, Mac & Android") in
   (Firebase sees it as the install source); iPhone/iPad go to the App Store, everything else home
 - `privacy.html` and `terms.html`: both cover iOS and Android
 
-There is no official Google Play badge on the site: the hero has a plain text button
-("Get it on Google Play", `.button.store-text` in `styles.css`, as tall as the App Store badge).
+The hero shows Google's official "Get it on Google Play" badge next to the App Store badge:
+`assets/google-play-badge.png`, downloaded unmodified from
+`https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png`
+(646x250; the artwork is 564x168 inside a 41px transparent clear-space margin). `styles.css`
+(`.store-badge.google-play img`) scales it so the artwork is as tall as the App Store badge
+(`--badge-h`: 60px, 50px on phones) and pulls the margin back with a negative margin; keep the gap
+between the badges at least that margin. The footer carries Google's trademark line. `/get` keeps
+plain text links: it is a redirect page, seen only for a moment or without JavaScript.
 The menu's "Get Chengel" scrolls to these buttons (`#download`) instead of linking to `/get`, so
 desktop visitors are not bounced through `/get` and counted there.
 `_launch-day.py` predates Android and does not touch any of this.
