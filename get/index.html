@@ -11,7 +11,13 @@
   // says "Macintosh" but has a touch screen. Android phones and tablets (also inside the
   // in-app browsers) go to Google Play, with utm_source=get passed on as the install referrer.
   // Everything else goes home.
-  // The redirect waits for Cloudflare Web Analytics so /get is counted with its own path:
+  // Phones and tablets leave at once, right here in <head> while the page is still loading.
+  // When they too waited for the beacon, Instagram's in-app browser on iPhone stayed on this
+  // page instead of opening the App Store; the redirect during the load had worked there, so
+  // in-app browsers (Instagram, Facebook, TikTok) get no timer between them and the store.
+  // They are not counted in Web Analytics; Android installs from /get still show up in
+  // Play Console as utm_source=get.
+  // Everything else waits for Cloudflare Web Analytics so /get is counted with its own path:
   // the beacon reports the page view with a normal request after the load event (not with
   // sendBeacon on the way out), and leaving earlier cancels it. So go as soon as that
   // request has finished, at once if the beacon is blocked, and after 700 ms at most.
@@ -23,8 +29,9 @@
     var ua=n.userAgent||'';
     var android=/Android/i.test(ua);
     var ios=!android&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&n.maxTouchPoints>1));
-    var target=android?googlePlay:ios?appStore:home, gone=false, poll;
-    function go(){ if(gone)return; gone=true; clearInterval(poll); window.location.replace(target); }
+    if(android||ios){ window.location.replace(android?googlePlay:appStore); return; }
+    var gone=false, poll;
+    function go(){ if(gone)return; gone=true; clearInterval(poll); window.location.replace(home); }
     function reported(){
       var p=window.performance, r=p&&p.getEntriesByType?p.getEntriesByType('resource'):[];
       for(var i=0;i<r.length;i++){ if(r[i].name.indexOf('cloudflareinsights.com/cdn-cgi/rum')>-1)return true; }
