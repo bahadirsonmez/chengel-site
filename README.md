@@ -56,3 +56,19 @@ plain text links: it is a redirect page, seen only for a moment or without JavaS
 The menu's "Get Chengel" scrolls to these buttons (`#download`) instead of linking to `/get`, so
 desktop visitors are not bounced through `/get` and counted there.
 `_launch-day.py` predates Android and does not touch any of this.
+
+## Ad landing pages: /tr/ and /es/
+
+`tr/index.html` (Turkish) and `es/index.html` (Mexican Spanish) are where the Meta ads point, because
+Meta's Traffic objective does not accept a Google Play link. Same template, styles in `styles.css`
+(`.landing`). Everyone gets the same page: no redirect, nothing that depends on the device. They are
+`noindex`, not in the sitemap and not linked from the site.
+
+The inline script copies `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` from the page address
+into the Play link's `referrer`. A value has to be 1-40 characters of `[a-z0-9_-]` (lowercase), otherwise it
+is dropped. Without a valid `utm_source` it is `site_tr` / `site_es`, which is also the link without
+JavaScript. Keep the script identical in both files.
+
+The badges are Google's official ones (`tr_badge_web_generic.png`, `es-419_badge_web_generic.png` from the
+same address as the English badge), unmodified. `assets/screens/puzzle-{tr,es}-en.jpg` are frames from the
+new year ad videos.

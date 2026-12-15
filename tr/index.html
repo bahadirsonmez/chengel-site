@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chengel: Yeni yılda yeni bir dil</title>
+  <meta name="description" content="İpucu Türkçe, cevap İngilizce. Bulmaca çözerek İngilizce kelime öğren. Ücretsiz.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c9dafc">
+  <meta property="og:title" content="Chengel: Yeni yılda yeni bir dil">
+  <meta property="og:description" content="İpucu Türkçe, cevap İngilizce. Bulmaca çözerek İngilizce kelime öğren. Ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chengel.bahadirsonmez.com/tr/">
+  <meta property="og:image" content="https://chengel.bahadirsonmez.com/assets/screens/puzzle-tr-en.jpg">
+  <meta property="og:site_name" content="Chengel">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="landing" id="main">
+    <img class="landing-icon" src="/assets/chengel-icon.png" alt="" width="88" height="88">
+    <p class="landing-name">Chengel</p>
+    <h1>Yeni yılda <span>yeni bir dil</span></h1>
+    <p class="lede">İpucu Türkçe, cevap İngilizce. Bulmaca çözerek İngilizce kelime öğren. Ücretsiz.</p>
+    <a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dsite_tr"><img src="/assets/google-play-badge-tr.png" alt="Google Play'den indirin" width="646" height="250"></a>
+    <script>
+    // Passes the page's own utm_* values on to Google Play as the install referrer. Only these four keys, only
+    // [a-z0-9_-] and at most 40 characters; any other value is dropped whole. The link already works without this.
+    (function(){
+      var link=document.querySelector('a.google-play'), base=link.href.split('&referrer=');
+      var keys=['utm_source','utm_medium','utm_campaign','utm_content'], out=[], i, m;
+      for(i=0;i<keys.length;i++){
+        m=window.location.search.match(new RegExp('[?&]'+keys[i]+'=([a-z0-9_-]{1,40})(?=&|$)'));
+        if(m)out.push(keys[i]+'='+m[1]);
+        else if(i===0)out.push(decodeURIComponent(base[1]));
+      }
+      link.href=base[0]+'&referrer='+encodeURIComponent(out.join('&'));
+    })();
+    </script>
+    <img class="landing-shot" src="/assets/screens/puzzle-tr-en.jpg" alt="Chengel bulmacası: ipuçları Türkçe, cevaplar İngilizce" width="720" height="680">
+  </main>
+
+  <footer>
+    <a class="brand" href="/">
+      <img src="/assets/chengel-icon.png" alt="" width="36" height="36">
+      <span>Chengel</span>
+    </a>
+    <div>
+      <a href="/privacy.html">Gizlilik</a>
+      <a href="/terms.html">Koşullar</a>
+    </div>
+    <p>&copy; Bahadır Sönmez</p>
+    <p class="trademark">Google Play ve Google Play logosu, Google LLC şirketinin ticari markalarıdır.</p>
+    <p class="trademark">Apple ve Apple logosu, Apple Inc. şirketinin ABD'de ve diğer ülke ve bölgelerde tescilli ticari markalarıdır. App Store, Apple Inc. şirketinin hizmet markasıdır.</p>
+  </footer>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"690d9a399c1b4b629d5d754743bf1937"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
