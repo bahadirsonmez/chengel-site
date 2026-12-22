@@ -72,3 +72,13 @@ JavaScript. Keep the script identical in both files.
 The badges are Google's official ones (`tr_badge_web_generic.png`, `es-419_badge_web_generic.png` from the
 same address as the English badge), unmodified. `assets/screens/puzzle-{tr,es}-en.jpg` are frames from the
 new year ad videos.
+
+## iPhone ad landing page: /tr/iphone/
+
+`tr/iphone/index.html` is `/tr/` for the iPhone ad: same template and text, with the App Store badge instead of the
+Google Play one. Same rules: everyone gets the same page, no redirect, `noindex`, not in the sitemap. Its canonical
+is `/tr/`. The button is a plain link without campaign parameters: App Store campaign links need a provider token
+(`pt`), and the site has none. `assets/screens/iphone-puzzle-tr-en.jpg` is cropped from the iPhone App Store capture
+(`chengel-ios/docs/app-store-screens/raw/cpp/en/tr/01-game.png`).
+`assets/download-on-the-app-store-tr.svg` is Apple's official Turkish badge, unmodified, from
+`https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr`.
