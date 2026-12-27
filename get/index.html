@@ -21,10 +21,23 @@
   // the beacon reports the page view with a normal request after the load event (not with
   // sendBeacon on the way out), and leaving earlier cancels it. So go as soon as that
   // request has finished, at once if the beacon is blocked, and after 700 ms at most.
+  // /get?ref=<name> tells where a link was shared (e.g. ?ref=berlin). The name goes on as the App Store
+  // campaign (ct, with our provider ID pt; App Store Connect > App Analytics), as utm_source in the Play
+  // install referrer, and as ?ref= on the site. Only a-z, 0-9, _ and - (capitals are lowered), at most 30
+  // characters; anything else counts as no ref. The raw value is matched, never decoded, so a broken
+  // %-sequence cannot throw and stop the redirect.
   (function(){
     var appStore='https://apps.apple.com/app/id6819309538';
     var googlePlay='https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&referrer=utm_source%3Dget';
     var home='/?ref=get';
+    var m=/[?&]ref=([^&]*)/.exec(window.location.search);
+    var ref=m?m[1].toLowerCase():'';
+    if(/^[a-z0-9_-]{1,30}$/.test(ref)){
+      appStore='https://apps.apple.com/app/apple-store/id6819309538?pt=127072254&ct='+ref+'&mt=8';
+      googlePlay='https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&referrer='+
+        encodeURIComponent('utm_source='+ref+'&utm_medium=group&utm_campaign=get');
+      home='/?ref='+ref;
+    }
     var n=window.navigator||{};
     var ua=n.userAgent||'';
     var android=/Android/i.test(ua);
@@ -45,6 +58,13 @@
     },true);
   })();
   </script>
+  <meta property="og:title" content="Chengel: Learn Languages with Crossword Puzzles">
+  <meta property="og:description" content="Clues in your language, answers in the one you are learning. Free on iPhone, iPad, Mac and Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chengel.bahadirsonmez.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Chengel">
   <meta name="theme-color" content="#ecf2fe">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
