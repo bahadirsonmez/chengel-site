@@ -1,0 +1,39 @@
+/* Home page in four languages: the EN DE TR ES links in the header and the "also available in ..." line.
+   Loaded after styles.css and pages.css, only by the home pages. The links work without JavaScript. */
+
+/* A div, not a nav: ".nav nav" in styles.css is the full-screen menu. */
+.lang{display:flex;align-items:stretch;height:46px;margin:0 .9rem 0 auto;padding:2px;background:var(--raised);color:var(--ink);border:var(--line);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.lang a{position:relative;display:grid;place-items:center;min-width:44px;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none}
+.lang a:hover{background:var(--wash)}
+.lang a[aria-current]{background:var(--gold)}
+
+.lang-hint{position:fixed;z-index:190;left:0;right:0;bottom:calc(1rem + env(safe-area-inset-bottom));display:flex;align-items:center;width:max-content;max-width:calc(100vw - 2rem);margin:0 auto;background:var(--raised);border:var(--line);border-radius:14px;box-shadow:0 4px 0 var(--ink);font-size:.9rem;line-height:1.3}
+.lang-hint[hidden]{display:none}
+.lang-hint a{padding:.75rem 0 .75rem 1rem;color:var(--written);font-weight:700}
+.lang-hint button{flex:none;width:46px;height:46px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+
+/* The headline is one unbreakable handwritten word wide: "Kreuzworträtseln" plus the full stop is about 12 times the font size,
+   "crucigramas." 8.3 times. These sizes keep them inside the column. */
+:lang(de) .hero h1{font-size:min(8.2vw - 3.5px,52px);line-height:1.1}
+@media(max-width:400px){:lang(es) .hero h1{font-size:calc(12vw - 5px)}}
+@media(min-width:861px){:lang(de) .hero h1{font-size:min(3.8vw - 2px,46px)}}
+
+/* A local picture in place of the English trailer. */
+.promo img{display:block;width:100%;height:auto;border:var(--line);border-radius:12px}
+
+/* Without JavaScript the header scrolls away with the page: nothing would hide the links over the text. */
+html:not(.js) .nav{position:absolute}
+
+@media(max-width:640px){
+  /* On phones the links sit under the logo; they leave when the page scrolls and come back with the menu. */
+  .lang{position:absolute;top:76px;left:var(--gutter);margin:0}
+  .nav.scrolled:not(.nav-open) .lang{visibility:hidden}
+  .hero{padding-top:9.75rem}
+}
+@media(max-width:460px){
+  /* The Turkish App Store badge is wider; a little smaller keeps both badges on one row. */
+  .hero .actions.tr{--badge-h:44px}
+}
+
+/* Longer texts fill the step cards: keep the heading off the number tile. */
+html:not([lang=en]) .steps h3{padding-top:1rem}

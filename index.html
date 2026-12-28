@@ -23,6 +23,9 @@
   <meta name="twitter:image" content="https://chengel.bahadirsonmez.com/assets/og.jpg">
   <meta name="twitter:image:alt" content="Chengel crossword on iPhone: the clue coffee, the answer CAFÉ in Spanish">
   <link rel="canonical" href="https://chengel.bahadirsonmez.com/">
+  <link rel="alternate" hreflang="en" href="https://chengel.bahadirsonmez.com/">
+  <link rel="alternate" hreflang="de" href="https://chengel.bahadirsonmez.com/de/">
+  <link rel="alternate" hreflang="x-default" href="https://chengel.bahadirsonmez.com/">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -30,6 +33,7 @@
   <link rel="preload" href="assets/fonts/YagmurHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="lang.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chengel","alternateName":"Chengel - Learn Language","description":"A crossword for learning vocabulary in English, Turkish, German and Spanish, from A1 to C1. Clues in your language, answers in the one you are learning. For iPhone, iPad, Mac and Android.","url":"https://chengel.bahadirsonmez.com/","image":"https://chengel.bahadirsonmez.com/assets/og.jpg","applicationCategory":"EducationalApplication","downloadUrl":["https://apps.apple.com/app/id6819309538","https://play.google.com/store/apps/details?id=com.bahadirovski.chengel"],"operatingSystem":"iOS 17 or later; iPadOS 17 or later; macOS 14 or later (Apple silicon); Android 11 or later","inLanguage":["en","tr","de","es"],"author":{"@type":"Person","name":"Bahadir Sonmez","url":"https://bahadirsonmez.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://instagram.com/chengel.app","https://tiktok.com/@chengel.app"]}</script>
 </head>
 <body>
@@ -39,6 +43,10 @@
       <img src="assets/chengel-icon.png" alt="" width="42" height="42">
       <span>Chengel<small>Learn languages with crosswords</small></span>
     </a>
+    <div class="lang" role="navigation" aria-label="Language">
+      <a href="/" lang="en" hreflang="en" aria-current="page">EN<span class="sr-only"> English</span></a>
+      <a href="/de/" lang="de" hreflang="de">DE<span class="sr-only"> Deutsch</span></a>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Toggle navigation</span><span></span><span></span></button>
     <nav id="site-nav" aria-label="Primary" data-nav>
       <a href="#how">How it plays</a>
@@ -49,6 +57,7 @@
       <a class="pill" href="#download">Get Chengel</a>
     </nav>
   </header>
+  <p class="lang-hint" data-lang-hint="de" lang="de" hidden><a href="/de/" hreflang="de">Diese Seite gibt's auch auf Deutsch.</a><button type="button" aria-label="Schließen">&times;</button></p>
 
   <main id="main">
     <section class="hero" id="top">
@@ -155,7 +164,7 @@
       <div class="feature-grid">
         <article><img src="assets/illo/flower.svg" alt="" width="64" height="64"><h3>Five gardens, A1 to C1</h3><p>Each level is a garden with eight flowers. They bloom as your learned words add up.</p></article>
         <article><img src="assets/illo/cengo-think.svg" alt="" width="64" height="64"><h3>Words that come back</h3><p>Missed words return in later puzzles until you write them cleanly, mixed with new ones.</p></article>
-        <article><img src="assets/illo/star-on.svg" alt="" width="64" height="64"><h3>Flashcards</h3><p>Every word you solve lands in your deck. Flip, rate Again, Good or Easy, and sort them into folders.</p></article>
+        <article><img src="assets/illo/star-on.svg" alt="" width="64" height="64"><h3>Flashcards</h3><p>Every word you solve lands in your deck. Flip it and rate it Again, Good or Easy; the app sorts the cards into folders for you.</p></article>
         <article><img src="assets/illo/chest.svg" alt="" width="64" height="64"><h3>A daily word path</h3><p>Set a daily goal, keep your streak and open chests along the way.</p></article>
         <article><img src="assets/illo/sprout.svg" alt="" width="64" height="64"><h3>iPhone, iPad, Mac and Android</h3><p>Plays in portrait on iPhone and Android, in both orientations on iPad and in a window on Mac, with hardware keyboard support on iPad and Mac. Progress syncs through iCloud on Apple devices and through Google Play Games on Android.</p></article>
         <article><img src="assets/illo/coin.svg" alt="" width="64" height="64"><h3>Free to play</h3><p>Play with coins you earn, or watch an optional ad for more. Chengel Plus gives you unlimited hints and no ads.</p></article>
@@ -236,6 +245,7 @@
     <p class="trademark">Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </footer>
   <script src="script.js" defer></script>
+  <script src="lang.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"690d9a399c1b4b629d5d754743bf1937"}'>
 </script>
