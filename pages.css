@@ -99,3 +99,10 @@
   /* The Turkish App Store badge is wider; a little smaller keeps both badges on one row. */
   .get .actions.tr{--badge-h:44px}
 }
+
+/* ---------- Breadcrumb above the title ---------- */
+.crumbs{margin:0 0 1.1rem;font-size:.85rem;line-height:1.6}
+.crumbs ol{list-style:none;margin:0;padding:0}
+.crumbs li{display:inline;color:var(--muted)}
+.crumbs li+li:before{content:"\203A";margin:0 .55rem;color:var(--ink)}
+.crumbs a{padding:.5rem 0;color:var(--written);font-weight:700}
