@@ -1,62 +1,241 @@
 <!doctype html>
-<html lang="es-MX">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Chengel: Año nuevo, idioma nuevo</title>
-  <meta name="description" content="La pista en español, la respuesta en inglés. Aprende vocabulario con crucigramas. Gratis.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#c9dafc">
-  <meta property="og:title" content="Chengel: Año nuevo, idioma nuevo">
-  <meta property="og:description" content="La pista en español, la respuesta en inglés. Aprende vocabulario con crucigramas. Gratis.">
+  <title>Chengel: aprende idiomas con crucigramas</title>
+  <meta name="description" content="Aprende vocabulario gratis con crucigramas en inglés, turco, alemán o español: pistas en tu idioma, respuestas en el que aprendes, de A1 a C1. En iPhone, iPad, Mac y Android.">
+  <meta name="theme-color" content="#ecf2fe">
+  <meta name="apple-itunes-app" content="app-id=6819309538">
+  <meta property="og:title" content="Chengel: aprende idiomas con crucigramas">
+  <meta property="og:description" content="Pistas en tu idioma, respuestas en el que aprendes. Crucigramas de inglés, turco, alemán y español, de A1 a C1.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chengel.bahadirsonmez.com/es/">
-  <meta property="og:image" content="https://chengel.bahadirsonmez.com/assets/screens/puzzle-es-en.jpg">
+  <meta property="og:image" content="https://chengel.bahadirsonmez.com/assets/es/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crucigrama de Chengel en un iPhone: pistas en español y respuestas en inglés">
   <meta property="og:site_name" content="Chengel">
-  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chengel: aprende idiomas con crucigramas">
+  <meta name="twitter:description" content="Pistas en tu idioma, respuestas en el que aprendes. Inglés, turco, alemán y español, de A1 a C1.">
+  <meta name="twitter:image" content="https://chengel.bahadirsonmez.com/assets/es/og.jpg">
+  <meta name="twitter:image:alt" content="Crucigrama de Chengel en un iPhone: pistas en español y respuestas en inglés">
+  <link rel="canonical" href="https://chengel.bahadirsonmez.com/es/">
+  <link rel="alternate" hreflang="en" href="https://chengel.bahadirsonmez.com/">
+  <link rel="alternate" hreflang="de" href="https://chengel.bahadirsonmez.com/de/">
+  <link rel="alternate" hreflang="tr" href="https://chengel.bahadirsonmez.com/tr/">
+  <link rel="alternate" hreflang="es" href="https://chengel.bahadirsonmez.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://chengel.bahadirsonmez.com/">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/YagmurHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/lang.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chengel","alternateName":"Chengel - Learn Language","description":"Un crucigrama para aprender vocabulario en inglés, turco, alemán y español, de A1 a C1. Pistas en tu idioma, respuestas en el que aprendes. Para iPhone, iPad, Mac y Android.","url":"https://chengel.bahadirsonmez.com/","image":"https://chengel.bahadirsonmez.com/assets/es/og.jpg","applicationCategory":"EducationalApplication","downloadUrl":["https://apps.apple.com/app/id6819309538","https://play.google.com/store/apps/details?id=com.bahadirovski.chengel"],"operatingSystem":"iOS 17 or later; iPadOS 17 or later; macOS 14 or later (Apple silicon); Android 11 or later","inLanguage":["en","tr","de","es"],"author":{"@type":"Person","name":"Bahadir Sonmez","url":"https://bahadirsonmez.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://instagram.com/chengel.app","https://tiktok.com/@chengel.app"]}</script>
 </head>
 <body>
-  <main class="landing" id="main">
-    <img class="landing-icon" src="/assets/chengel-icon.png" alt="" width="88" height="88">
-    <p class="landing-name">Chengel</p>
-    <h1>Año nuevo, <span>idioma nuevo</span></h1>
-    <p class="lede">La pista en español, la respuesta en inglés. Aprende vocabulario con crucigramas. Gratis.</p>
-    <a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dsite_es"><img src="/assets/google-play-badge-es.png" alt="Descargar en Google Play" width="646" height="250"></a>
-    <script>
-    // Passes the page's own utm_* values on to Google Play as the install referrer. Only these four keys, only
-    // [a-z0-9_-] and at most 40 characters; any other value is dropped whole. The link already works without this.
-    (function(){
-      var link=document.querySelector('a.google-play'), base=link.href.split('&referrer=');
-      var keys=['utm_source','utm_medium','utm_campaign','utm_content'], out=[], i, m;
-      for(i=0;i<keys.length;i++){
-        m=window.location.search.match(new RegExp('[?&]'+keys[i]+'=([a-z0-9_-]{1,40})(?=&|$)'));
-        if(m)out.push(keys[i]+'='+m[1]);
-        else if(i===0)out.push(decodeURIComponent(base[1]));
-      }
-      link.href=base[0]+'&referrer='+encodeURIComponent(out.join('&'));
-    })();
-    </script>
-    <img class="landing-shot" src="/assets/screens/puzzle-es-en.jpg" alt="Crucigrama de Chengel: pistas en español, respuestas en inglés" width="720" height="680">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="/assets/chengel-icon.png" alt="" width="42" height="42">
+      <span>Chengel<small>Idiomas con crucigramas</small></span>
+    </a>
+    <div class="lang" role="navigation" aria-label="Idioma">
+      <a href="/" lang="en" hreflang="en">EN<span class="sr-only"> English</span></a>
+      <a href="/de/" lang="de" hreflang="de">DE<span class="sr-only"> Deutsch</span></a>
+      <a href="/tr/" lang="tr" hreflang="tr">TR<span class="sr-only"> Türkçe</span></a>
+      <a href="/es/" lang="es" hreflang="es" aria-current="page">ES<span class="sr-only"> Español</span></a>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Abrir o cerrar el menú</span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Menú principal" data-nav>
+      <a href="#how">Cómo se juega</a>
+      <a href="#gallery">Pantallas</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#support">Contacto</a>
+      <a class="pill" href="#download">Descarga Chengel</a>
+    </nav>
+  </header>
+  <p class="lang-hint" data-lang-hint="en" lang="en" hidden><a href="/" hreflang="en">This page is also available in English.</a><button type="button" aria-label="Close">&times;</button></p>
+  <p class="lang-hint" data-lang-hint="de" lang="de" hidden><a href="/de/" hreflang="de">Diese Seite gibt's auch auf Deutsch.</a><button type="button" aria-label="Schließen">&times;</button></p>
+  <p class="lang-hint" data-lang-hint="tr" lang="tr" hidden><a href="/tr/" hreflang="tr">Bu sayfanın Türkçesi de var.</a><button type="button" aria-label="Kapat">&times;</button></p>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="kickers">
+          <p class="kicker">Gratis &middot; iPhone, iPad, Mac y Android</p>
+        </div>
+        <h1>Aprende idiomas con <span class="nowrap"><em>crucigramas</em>.</span></h1>
+        <p class="lede">Chengel es un crucigrama estilo autodefinido para aprender idiomas. La pista viene en tu idioma; la respuesta la escribes en el que estás aprendiendo. Y cada palabra que aprendes riega tu jardín.</p>
+        <div class="actions" id="download">
+          <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6819309538?pt=127072254&amp;ct=site_es&amp;mt=8" aria-label="Descarga Chengel en el App Store"><img src="/assets/download-on-the-app-store-es.svg" alt="Consíguelo en el App Store" width="180" height="60"></a>
+          <a class="store-badge google-play local" href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dsite_es" aria-label="Descarga Chengel en Google Play"><img src="/assets/google-play-badge-es.png" alt="Descargar en Google Play" width="646" height="250"></a>
+        </div>
+        <p class="meta">English &middot; Türkçe &middot; Deutsch &middot; Español &middot; A1&ndash;C1 &middot; Juega gratis</p>
+      </div>
+      <div class="hero-art">
+        <div class="clue-card" aria-hidden="true">
+          <span class="clue">mujer <b>(5)</b></span>
+          <span class="answer"><i>W</i><i>O</i><i>M</i><i>A</i><i>N</i></span>
+        </div>
+        <img class="phone hero-demo" src="/assets/es/game.jpg" alt="Pantalla de Chengel: se escriben respuestas en inglés a pistas en español" width="590" height="1282">
+        <img class="cengo" src="/assets/illo/cengo-hello.svg" alt="Cengo, el brote que es la mascota de Chengel, saludando" width="220" height="220">
+        <span class="float-tile t1" aria-hidden="true">Ñ</span>
+        <span class="float-tile t2" aria-hidden="true">Ü</span>
+        <span class="float-tile t3" aria-hidden="true">Ş</span>
+      </div>
+      <div class="hill" aria-hidden="true">
+        <img src="/assets/illo/tulip.svg" alt="" style="left:6%"><img src="/assets/illo/sprout.svg" alt="" style="left:17%">
+        <img src="/assets/illo/poppy.svg" alt="" style="left:31%"><img src="/assets/illo/dandelion.svg" alt="" style="left:47%">
+        <img src="/assets/illo/cosmos.svg" alt="" style="left:63%"><img src="/assets/illo/iris.svg" alt="" style="left:78%">
+        <img src="/assets/illo/sunflower.svg" alt="" style="left:91%">
+      </div>
+    </section>
+
+    <section class="note">
+      <strong>La pista, en tu idioma.</strong>
+      <span>La respuesta, en el que estás aprendiendo.</span>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="section-title">
+        <p class="kicker">Tres pasitos al día</p>
+        <h2>Un crucigrama que <em>enseña</em>.</h2>
+        <p>Crucigramas cortos a tu nivel. Las palabras que se te escapan vuelven hasta que se te quedan.</p>
+      </div>
+      <div class="steps">
+        <article>
+          <span>01</span>
+          <h3>Elige tus idiomas</h3>
+          <p>Elige el idioma que hablas y el que aprendes: cualquier combinación de inglés, turco, alemán y español. Empieza en A1 o entra más arriba.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Resuelve el crucigrama</h3>
+          <p>Cada pista es una palabra en tu idioma; escribe su traducción en la cuadrícula. ¿Te atascas? Con monedas descubres una letra o la palabra entera.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Haz crecer tu jardín</h3>
+          <p>Gana estrellas y monedas, sigue cada día tu camino de palabras, abre cofres y mira cómo brota una flor nueva con cada meta.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-title">
+        <p class="kicker">Dentro de la app</p>
+        <h2>Crucigramas cortos, progreso <em>real</em>.</h2>
+        <p>Arrastra o desliza las pantallas. Cuando las sueltas, siguen solas.</p>
+      </div>
+      <div class="carousel" data-carousel aria-label="Capturas de Chengel en iPhone" tabindex="0">
+        <div class="carousel-track">
+          <figure><img src="/assets/es/01-crosswords.jpg" alt="Aprende idiomas con crucigramas: pistas en tu idioma, respuestas en el que aprendes" loading="lazy" decoding="async" width="640" height="1390"></figure>
+          <figure><img src="/assets/es/02-languages.jpg" alt="4 idiomas, de A1 a C1: aprende inglés, alemán, turco o español" loading="lazy" decoding="async" width="640" height="1390"></figure>
+          <figure><img src="/assets/es/03-path.jpg" alt="Tu camino de palabras: sigue el camino, abre cofres y mantén tu racha" loading="lazy" decoding="async" width="640" height="1390"></figure>
+          <figure><img src="/assets/es/04-garden.jpg" alt="Haz crecer tu jardín: con cada meta brota una flor nueva" loading="lazy" decoding="async" width="640" height="1390"></figure>
+          <figure><img src="/assets/es/05-cards.jpg" alt="Repasa con tarjetas: cada palabra que resuelves va a tu mazo" loading="lazy" decoding="async" width="640" height="1390"></figure>
+          <figure><img src="/assets/es/06-stars.jpg" alt="Gana estrellas y monedas: crucigramas cortos, progreso real cada día" loading="lazy" decoding="async" width="640" height="1390"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="section-title">
+        <p class="kicker">Más que un crucigrama</p>
+        <h2>Lo que aprendes, <em>se queda</em>.</h2>
+      </div>
+      <div class="feature-grid">
+        <article><img src="/assets/illo/flower.svg" alt="" width="64" height="64"><h3>Cinco jardines, de A1 a C1</h3><p>Cada nivel es un jardín con ocho flores, que se abren a medida que sumas palabras aprendidas.</p></article>
+        <article><img src="/assets/illo/cengo-think.svg" alt="" width="64" height="64"><h3>Palabras que vuelven</h3><p>Las palabras que fallas vuelven en crucigramas posteriores, mezcladas con otras nuevas, hasta que te salgan sin ayuda.</p></article>
+        <article><img src="/assets/illo/star-on.svg" alt="" width="64" height="64"><h3>Tarjetas</h3><p>Cada palabra que resuelves va a tu mazo. Dale la vuelta, marca Otra vez, Bien o Fácil, y la app ordena las tarjetas en carpetas por ti.</p></article>
+        <article><img src="/assets/illo/chest.svg" alt="" width="64" height="64"><h3>Tu camino de cada día</h3><p>Ponte una meta diaria, mantén tu racha y abre cofres por el camino.</p></article>
+        <article><img src="/assets/illo/sprout.svg" alt="" width="64" height="64"><h3>iPhone, iPad, Mac y Android</h3><p>En iPhone y Android se juega en vertical; en iPad, en vertical u horizontal, y en Mac, en una ventana. En iPad y Mac puedes usar un teclado físico. El progreso se sincroniza con iCloud en los dispositivos de Apple y con Google Play Juegos en Android.</p></article>
+        <article><img src="/assets/illo/coin.svg" alt="" width="64" height="64"><h3>Juega gratis</h3><p>Juega con las monedas que ganas o, si quieres, mira un anuncio y consigue más. Con Chengel Plus descubres letras y palabras sin límite y sin anuncios.</p></article>
+      </div>
+    </section>
+
+    <section class="section faq-wrap" id="faq">
+      <div class="faq">
+        <h2>Preguntas</h2>
+        <details>
+          <summary>¿Qué idiomas puedo aprender?</summary>
+          <p>Inglés, turco, alemán y español, en cualquier dirección: las pistas vienen en el idioma que hablas y las respuestas, en el que aprendes. La propia app está en esos mismos cuatro idiomas.</p>
+        </details>
+        <details>
+          <summary>¿Qué niveles hay?</summary>
+          <p>Cinco, desde A1 (principiante) hasta C1 (avanzado). Cada crucigrama se crea en el momento según tu nivel, así que nunca se acaban.</p>
+        </details>
+        <details>
+          <summary>¿Chengel es gratis?</summary>
+          <p>Sí, con anuncios. Jugando ganas monedas para descubrir una letra o una palabra, y si quieres puedes ver un anuncio para conseguir más. Chengel Plus (mensual, anual o de por vida) te deja descubrir letras y palabras sin límite y quita los anuncios.</p>
+        </details>
+        <details>
+          <summary>¿Necesito una cuenta?</summary>
+          <p>No. Tu progreso se queda en tu dispositivo. En iPhone, iPad y Mac se sincroniza a través de tu propio iCloud, si lo usas. En Android se guarda en Google Play Juegos si tienes la sesión iniciada, y queda en tu copia de seguridad de Android si la tienes activada. El progreso no pasa de Apple a Android ni al revés. Tienes los detalles en la <a href="/privacy.html">política de privacidad</a> (en inglés).</p>
+        </details>
+        <details id="launch">
+          <summary>¿En qué dispositivos funciona?</summary>
+          <p>En iPhone y iPad con iOS 17 o posterior, en Mac con chip de Apple (M1 o posterior) con macOS 14 o posterior y en dispositivos con Android 11 o posterior. Descarga Chengel en el <a href="https://apps.apple.com/app/apple-store/id6819309538?pt=127072254&amp;ct=site_es&amp;mt=8">App Store</a> o en <a href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dsite_es">Google Play</a>.</p>
+        </details>
+        <details id="android">
+          <summary>¿Chengel está en Android?</summary>
+          <p>Sí. Chengel es una app nativa para Android, gratis en <a href="https://play.google.com/store/apps/details?id=com.bahadirovski.chengel&amp;referrer=utm_source%3Dsite_es">Google Play</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section topic-links" id="learn">
+      <h2>Aprende con crucigramas</h2>
+      <ul>
+        <li><a href="/es/aprender-ingles-con-crucigramas/" lang="es">Aprender inglés con crucigramas</a></li>
+        <li><a href="/learn-german-with-crosswords/" lang="en">Learn German vocabulary with crosswords</a></li>
+        <li><a href="/learn-english-with-crosswords/" lang="en">Learn English vocabulary with crosswords</a></li>
+        <li><a href="/learn-spanish-with-crosswords/" lang="en">Learn Spanish vocabulary with crosswords</a></li>
+        <li><a href="/learn-turkish-with-crosswords/" lang="en">Learn Turkish vocabulary with crosswords</a></li>
+        <li><a href="/crossword-apps-for-language-learning/" lang="en">Crossword apps for language learning: which one fits you</a></li>
+        <li><a href="/de/englisch-lernen-kreuzwortraetsel/" lang="de">Englisch lernen mit Kreuzworträtseln</a></li>
+        <li><a href="/tr/bulmacayla-ingilizce/" lang="tr">Bulmacayla İngilizce kelime öğren</a></li>
+      </ul>
+    </section>
+
+    <section class="section support" id="support">
+      <img class="support-cengo" src="/assets/illo/cengo-cheer.svg" alt="" width="180" height="180">
+      <div>
+        <p class="kicker">¿Dudas o sugerencias?</p>
+        <h2>Te lee una <em>persona</em>.</h2>
+        <p>¿Una traducción mal hecha, un error o una idea? Cuéntaselo al desarrollador independiente de Chengel en el formulario de comentarios. En la app está en Perfil &rarr; Enviar comentarios.</p>
+      </div>
+      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSek52fSBzLbKG_gXy4iv1lqBkeE_IMi7QcyBPO9oH0AY_mvDQ/viewform">Enviar comentarios</a>
+      <p>O escribe a <a href="mailto:info@bahadirsonmez.com?subject=Chengel%20Support">info@bahadirsonmez.com</a></p>
+      <p class="support-follow">Sigue a Chengel en <a href="https://instagram.com/chengel.app" target="_blank" rel="noopener" aria-label="Chengel en Instagram (se abre en una pestaña nueva)">Instagram</a> y <a href="https://tiktok.com/@chengel.app" target="_blank" rel="noopener" aria-label="Chengel en TikTok (se abre en una pestaña nueva)">TikTok</a>.</p>
+    </section>
   </main>
 
   <footer>
-    <a class="brand" href="/">
+    <a class="brand" href="#top">
       <img src="/assets/chengel-icon.png" alt="" width="36" height="36">
       <span>Chengel</span>
     </a>
     <div>
       <a href="/privacy.html">Privacidad</a>
       <a href="/terms.html">Términos</a>
+      <a href="https://bahadirsonmez.com">Desarrollador</a>
     </div>
-    <p>&copy; Bahadır Sönmez</p>
-    <p class="trademark">Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
+    <p class="follow">Sigue a Chengel: <a href="https://instagram.com/chengel.app" target="_blank" rel="noopener" aria-label="Chengel en Instagram (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Instagram</span></a> <a href="https://tiktok.com/@chengel.app" target="_blank" rel="noopener" aria-label="Chengel en TikTok (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3v12a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3c.4 2.6 2.4 4.6 5 5"/></svg><span>TikTok</span></a></p>
+    <p class="more-apps">Más apps de Bahadır: <a href="https://ballance.bahadirsonmez.com/">Ballance</a> &middot; <a href="https://healthbar.bahadirsonmez.com/">HealthBar</a></p>
+    <p>&copy; <span data-year>2026</span> Bahadır Sönmez</p>
     <p class="trademark">Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc.</p>
+    <p class="trademark">Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
   </footer>
+  <script src="/script.js" defer></script>
+  <script src="/lang.js" defer></script>
+  <script src="/store.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"690d9a399c1b4b629d5d754743bf1937"}'>
 </script>
